@@ -1,179 +1,132 @@
-# MatchMateAI
+# MatchMate AI ❤️
 
-A modern AI-enhanced matrimonial matchmaking iOS application built using SwiftUI.
+An AI-powered matrimonial matchmaking iOS application built using SwiftUI, MVVM architecture, Core Data, and offline-first support.
 
-## Overview
+MatchMate AI delivers a premium matchmaking experience with AI-generated compatibility insights, swipe interactions, offline persistence, and modern UI inspired by real-world matrimonial platforms.
 
-MatchMateAI is a production-style matrimonial profile browsing application inspired by Shaadi.com.  
-The app fetches user profiles from a remote API, displays elegant match cards, and allows users to accept or decline profiles with offline persistence support.
+---
 
-This project is being developed as part of an iOS assignment while following scalable architecture and clean coding practices.
+# App Demo
+
+![App Demo](READMEAssets/demo.gif)
 
 ---
 
 # Features
 
-## Current Features (Phase 1)
-
-- SwiftUI based modern UI
-- MVVM architecture
-- Repository pattern
-- Async/Await networking
-- Remote API integration
-- Dynamic profile cards
-- Remote image loading using Kingfisher
-- Loading and error states
-- Scalable folder structure
-
----
-
-# Upcoming Features
-
-## Phase 2
-- Accept / Decline actions
+- AI-powered compatibility insights
+- Swipe to accept or decline matches
+- Offline-first architecture
 - Core Data persistence
-- Offline support
-- Swipe gestures
-- Network monitoring
-- Premium animations
-- Shimmer loading UI
-
-## Phase 3
-- AI compatibility engine
-- AI-generated profile insights
-- Dark mode optimization
-- Accessibility improvements
-- Advanced UI polish
+- Network monitoring support
+- Cached profile loading
+- Premium matrimonial UI
+- Pull to refresh support
+- Launch screen integration
+- Smooth gesture handling
+- Modern SwiftUI architecture
 
 ---
 
-# Tech Stack
+# AI Compatibility Engine
 
-| Technology | Usage |
-|---|---|
-| SwiftUI | User Interface |
-| MVVM | Architecture |
-| URLSession | Networking |
-| Swift Concurrency | Async/Await |
-| Kingfisher | Image Loading |
-| Core Data | Local Persistence |
-| Combine | Reactive State Management |
+The app includes a lightweight local AI compatibility engine that generates:
 
----
+- Match percentages
+- Personality tags
+- Compatibility insights
 
-# Project Structure
+AI scoring is calculated using profile attributes such as:
+- age
+- city
+- preferences
+- compatibility heuristics
 
-```text
-MatchMateAI/
-│
-├── App
-├── Core
-│   ├── Network
-│   ├── Utilities
-│   └── Extensions
-│
-├── Features
-│   └── Matches
-│       ├── Models
-│       ├── Repository
-│       ├── Services
-│       ├── ViewModels
-│       └── Views
-│
-└── Resources
-```
-
----
-
-# API Used
-
-```text
-https://jsonplaceholder.typicode.com/users
-```
-
----
-
-# Installation
-
-## Requirements
-
-- Xcode 16+
-- iOS 17+
-- Swift 5.9+
-
-## Setup
-
-1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/MatchMateAI.git
-```
-
-2. Open the project in Xcode
-
-3. Resolve Swift Package Dependencies
-
-4. Run the app
-
----
-
-# Screenshots
-
-Screenshots will be added during later development phases.
+This demonstrates AI-powered UX integration without requiring external APIs.
 
 ---
 
 # Architecture
 
-The app follows a clean MVVM + Repository architecture.
+The project follows clean MVVM architecture.
 
-```text
-View
- → ViewModel
- → Repository
- → API / Database
-```
+## Layers
 
-This separation improves:
-- scalability
-- testability
-- maintainability
+- Views
+- ViewModels
+- Services
+- Persistence
+- Theme
+- Models
 
 ---
 
-# Development Phases
+# Tech Stack
 
-## Phase 1
-- Foundation setup
-- Networking
-- Architecture
-- Basic UI
+- SwiftUI
+- MVVM
+- Core Data
+- Async/Await
+- Kingfisher
+- NetworkMonitor
+- iOS 18+
+- Xcode 26
 
-## Phase 2
-- Offline support
-- Persistence
-- Advanced interactions
+---
 
-## Phase 3
-- AI integration
-- Final polish
-- Documentation
+# Offline Support
+
+The app fully supports offline mode.
+
+Features include:
+- cached profile storage
+- local decision persistence
+- offline swipe actions
+- automatic sync-ready architecture
+
+---
+
+# Screenshots
+
+| Home Screen | Swipe Interaction | Offline Mode |
+|---|---|---|
+| ![](READMEAssets/home.png) | ![](READMEAssets/swipe.png) | ![](READMEAssets/offline.png) |
+
+---
+
+# Setup Instructions
+
+## Clone Repository
+
+```bash
+git clone <your-repo-url>
+```
+
+## Open Project
+
+```bash
+open MatchMate-iOS.xcodeproj
+```
+
+## Install Dependencies
+
+Swift Package Manager automatically resolves dependencies automatically.
 
 ---
 
 # Future Improvements
 
-- Real AI/LLM integration
+- Real LLM integration
+- Firebase sync
+- AI chat assistant
+- Voice profile introduction
 - Match recommendation engine
-- Chat system
-- Profile filters
 - Push notifications
-- Advanced animations
 
 ---
 
 # Author
 
-Nitesh Parihar  
-iOS Developer
+Nitesh Parihar
 
+iOS Developer

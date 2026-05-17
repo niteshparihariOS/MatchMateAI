@@ -22,7 +22,7 @@ struct MatchCardView: View {
     // AI Compatibility Engine
     private let compatibilityEngine = CompatibilityEngine.shared
     
-    // Swipe interaction states
+    // Swipe interaction
     @State private var offsetX: CGFloat = 0
     @State private var isSwipingHorizontally = false
     
@@ -44,7 +44,7 @@ struct MatchCardView: View {
     
     var body: some View {
         
-        VStack(spacing: 20) {
+        VStack(spacing: 18) {
             
             profileImageSection
             
@@ -56,9 +56,13 @@ struct MatchCardView: View {
             
             decisionSection
         }
-        .padding(18)
+        .padding(10)
         .background(cardBackground)
-        .padding(.horizontal)
+        
+        // Floating card spacing
+        .padding(.horizontal, 20)
+        .padding(.vertical, 4)
+        
         .offset(x: offsetX)
         .rotationEffect(.degrees(Double(offsetX / 25)))
         .animation(
@@ -83,33 +87,38 @@ private extension MatchCardView {
                 .resizable()
                 .placeholder {
                     ProgressView()
+                        .tint(AppTheme.premiumGold)
                 }
                 .aspectRatio(contentMode: .fill)
                 .frame(height: 360)
-                .clipShape(RoundedRectangle(cornerRadius: 30))
+                .clipShape(
+                    RoundedRectangle(cornerRadius: 28)
+                )
             
-            // Elegant dark overlay
+            // Elegant image overlay - fades deep into our black card background
             LinearGradient(
                 colors: [
                     .clear,
-                    .black.opacity(0.15),
-                    .black.opacity(0.82)
+                    AppTheme.cardBackground.opacity(0.3),
+                    AppTheme.cardBackground.opacity(0.85)
                 ],
                 startPoint: .top,
                 endPoint: .bottom
             )
-            .clipShape(RoundedRectangle(cornerRadius: 30))
+            .clipShape(
+                RoundedRectangle(cornerRadius: 28)
+            )
             
-            // User details overlay
+            // User details
             VStack(alignment: .leading, spacing: 6) {
                 
                 Text(profile.name)
                     .font(.title.bold())
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppTheme.primaryText)
                 
                 Text("\(profile.age) yrs • \(profile.cityState)")
                     .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.82))
+                    .foregroundStyle(AppTheme.secondaryText)
             }
             .padding()
             
@@ -135,21 +144,17 @@ private extension MatchCardView {
                         .fontWeight(.semibold)
                 }
                 .font(.caption)
-                .foregroundStyle(Color.black)
-                .padding(.horizontal, 14)
+                .foregroundStyle(Color.black.opacity(0.85))
+                .padding(.horizontal, 16)
                 .padding(.vertical, 10)
                 .background(
-                    Capsule()
-                        .fill(
-                            LinearGradient(
-                                colors: [
-                                    Color(red: 0.95, green: 0.85, blue: 0.62),
-                                    Color(red: 0.84, green: 0.70, blue: 0.45)
-                                ],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
+                    AppTheme.goldGradient
+                )
+                .clipShape(Capsule())
+                .shadow(
+                    color: AppTheme.premiumGold.opacity(0.35),
+                    radius: 12,
+                    y: 6
                 )
             }
             
@@ -169,13 +174,13 @@ private extension MatchCardView {
                 systemImage: "checkmark.seal.fill"
             )
             .font(.subheadline.weight(.medium))
-            .foregroundStyle(Color(red: 0.88, green: 0.76, blue: 0.48))
+            .foregroundStyle(AppTheme.primaryRed)
             
             Spacer()
             
-            Text("AI Powered Match")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.white.opacity(0.6))
+//            Text("AI Powered Match")
+//                .font(.caption.weight(.semibold))
+//                .foregroundStyle(AppTheme.premiumGold)
         }
     }
     
@@ -190,21 +195,29 @@ private extension MatchCardView {
                 ForEach(personalityTags, id: \.self) { tag in
                     
                     Text(tag)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.white.opacity(0.88))
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 9)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(
+                            AppTheme.primaryRed
+                        )
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
                         .background(
                             Capsule()
-                                .fill(Color.white.opacity(0.06))
+                                .fill(
+                                    Color(
+                                        red: 0.98,
+                                        green: 0.95,
+                                        blue: 0.95
+                                    )
+                                )
                         )
-                        .overlay {
+                        .overlay(
                             Capsule()
                                 .stroke(
-                                    Color.white.opacity(0.08),
+                                    AppTheme.primaryRed.opacity(0.10),
                                     lineWidth: 1
                                 )
-                        }
+                        )
                 }
             }
         }
@@ -219,25 +232,27 @@ private extension MatchCardView {
             HStack(spacing: 8) {
                 
                 Image(systemName: "brain.head.profile")
-                    .foregroundStyle(
-                        Color(red: 0.88, green: 0.76, blue: 0.48)
-                    )
+                    .foregroundStyle(AppTheme.premiumGold)
                 
                 Text("AI Compatibility Insight")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppTheme.primaryText)
             }
             
             Text(compatibilityInsight)
                 .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.68))
+                .foregroundStyle(AppTheme.secondaryText)
                 .lineSpacing(4)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .background(
             RoundedRectangle(cornerRadius: 22)
-                .fill(Color.white.opacity(0.04))
+                .fill(AppTheme.background) // Distinct depth separation
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22)
+                        .stroke(AppTheme.premiumGold.opacity(0.15), lineWidth: 1) // Delicate metallic border accent
+                )
         )
     }
     
@@ -262,32 +277,36 @@ private extension MatchCardView {
         
         HStack(spacing: 28) {
             
+            // Refined Premium Decline Button
             actionButton(
                 icon: "xmark",
-                backgroundColor: Color.white.opacity(0.06),
-                iconColor: .red.opacity(0.9),
+                backgroundColors: [
+                    Color(red: 0.18, green: 0.18, blue: 0.22),
+                    Color(red: 0.12, green: 0.12, blue: 0.14)
+                ],
+                iconColor: AppTheme.primaryRed,
                 action: onDecline
             )
             
+            // Radiant Premium Accept Button
             actionButton(
                 icon: "heart.fill",
-                backgroundColor: Color(
-                    red: 0.88,
-                    green: 0.76,
-                    blue: 0.48
-                ),
-                iconColor: .black,
+                backgroundColors: [
+                    AppTheme.primaryRed,
+                    Color(red: 0.95, green: 0.35, blue: 0.45)
+                ],
+                iconColor: .white,
                 action: onAccept
             )
         }
         .padding(.top, 4)
     }
     
-    // MARK: Reusable Button
+    // MARK: Reusable Action Button
     
     func actionButton(
         icon: String,
-        backgroundColor: Color,
+        backgroundColors: [Color],
         iconColor: Color,
         action: @escaping () -> Void
     ) -> some View {
@@ -295,13 +314,24 @@ private extension MatchCardView {
         Button(action: action) {
             
             Circle()
-                .fill(backgroundColor)
+                .fill(
+                    LinearGradient(
+                        colors: backgroundColors,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
                 .frame(width: 72, height: 72)
                 .overlay {
                     Image(systemName: icon)
                         .font(.title2.bold())
                         .foregroundStyle(iconColor)
                 }
+                .shadow(
+                    color: backgroundColors.first?.opacity(0.25) ?? .clear,
+                    radius: 12,
+                    y: 6
+                )
         }
         .buttonStyle(.plain)
     }
@@ -322,12 +352,41 @@ private extension MatchCardView {
         .frame(maxWidth: .infinity)
         .padding()
         .background(
-            RoundedRectangle(cornerRadius: 18)
-                .fill(
+            LinearGradient(
+                colors:
                     decision == .accepted
-                    ? Color.green.opacity(0.85)
-                    : Color.red.opacity(0.85)
-                )
+                ? [
+                    Color(
+                        red: 0.10,
+                        green: 0.68,
+                        blue: 0.40
+                    ),
+                    
+                    Color(
+                        red: 0.05,
+                        green: 0.52,
+                        blue: 0.30
+                    )
+                ]
+                : [
+                    Color(
+                        red: 0.92,
+                        green: 0.12,
+                        blue: 0.18
+                    ),
+                    
+                    Color(
+                        red: 0.72,
+                        green: 0.08,
+                        blue: 0.14
+                    )
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        )
+        .clipShape(
+            RoundedRectangle(cornerRadius: 18)
         )
     }
     
@@ -336,32 +395,16 @@ private extension MatchCardView {
     var cardBackground: some View {
         
         RoundedRectangle(cornerRadius: 34)
-            .fill(
-                LinearGradient(
-                    colors: [
-                        Color(red: 0.13, green: 0.13, blue: 0.15),
-                        Color(red: 0.08, green: 0.08, blue: 0.10)
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-            )
-            .overlay {
-                RoundedRectangle(cornerRadius: 34)
-                    .stroke(
-                        Color.white.opacity(0.05),
-                        lineWidth: 1
-                    )
-            }
+            .fill(AppTheme.cardBackground)
             .shadow(
-                color: .black.opacity(0.35),
-                radius: 18,
-                y: 10
+                color: Color.black.opacity(0.35),
+                radius: 24,
+                y: 12
             )
     }
 }
 
-// MARK: - Swipe Gesture
+// MARK: - Swipe Gesture Extension
 
 private extension MatchCardView {
     
@@ -375,8 +418,7 @@ private extension MatchCardView {
                 let verticalMovement = abs(value.translation.height)
                 
                 // Preserve natural vertical scrolling
-                if !isSwipingHorizontally &&
-                    verticalMovement > horizontalMovement {
+                if !isSwipingHorizontally && verticalMovement > horizontalMovement {
                     return
                 }
                 
@@ -402,10 +444,20 @@ private extension MatchCardView {
                 isSwipingHorizontally = false
                 
                 withAnimation(
-                    .spring(response: 0.35, dampingFraction: 0.75)
+                    .spring(
+                        response: 0.35,
+                        dampingFraction: 0.75
+                    )
                 ) {
                     offsetX = 0
                 }
             }
     }
+}
+
+// MARK: - Color Extension Helpers
+
+private extension Color {
+    static let verticalGreenGradientStart = Color(red: 0.08, green: 0.62, blue: 0.36)
+    static let verticalGreenGradientEnd = Color(red: 0.05, green: 0.45, blue: 0.27)
 }

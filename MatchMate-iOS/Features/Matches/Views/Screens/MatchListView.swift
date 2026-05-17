@@ -15,91 +15,107 @@ struct MatchListView: View {
     
     @StateObject private var viewModel = MatchListViewModel()
     
+    @StateObject private var networkMonitor =
+    NetworkMonitor.shared
+    
     // MARK: - Body
     
     var body: some View {
         
         NavigationStack {
             
-            ZStack {
+            ZStack(alignment: .top) {
                 
-                // Premium luxury background
-                backgroundGradient
+                // Premium romantic background
+                backgroundView
                 
-                Group {
+                VStack(spacing: 0) {
                     
-                    // Loading State
-                    if viewModel.isLoading {
+                    // Offline banner
+                    if !networkMonitor.isConnected {
                         
-                        loadingView
+                        offlineBanner
+                            .transition(.move(edge: .top))
                     }
                     
-                    // Error State
-                    else if let errorMessage = viewModel.errorMessage {
-                        
-                        errorView(message: errorMessage)
-                    }
-                    
-                    // Empty State
-                    else if viewModel.profiles.isEmpty {
-                        
-                        emptyStateView
-                    }
-                    
-                    // Success State
-                    else {
-                        
-                        profileListView
-                    }
+                    contentView
                 }
             }
             
-            // MARK: Navigation Styling
+            // MARK: Navigation Bar
             
             .toolbar {
                 
                 ToolbarItem(placement: .principal) {
                     
-                    VStack(spacing: 2) {
-                        
-                        Text("MatchMate AI")
-                            .font(.title2.bold())
-                            .foregroundStyle(
-                                LinearGradient(
-                                    colors: [
-                                        Color(
-                                            red: 0.95,
-                                            green: 0.85,
-                                            blue: 0.62
-                                        ),
-                                        Color(
-                                            red: 0.82,
-                                            green: 0.70,
-                                            blue: 0.42
-                                        )
-                                    ],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
+                    Text("MatchMate")
+                        .font(.system(size: 30, weight: .heavy))
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: [
+                                    AppTheme.premiumGold,
+                                    Color.white,
+                                    Color(
+                                        red: 1.0,
+                                        green: 0.34,
+                                        blue: 0.38
+                                    )
+                                ],
+                                startPoint: .leading,
+                                endPoint: .trailing
                             )
-                        
-                        Text("Premium AI Matchmaking")
-                            .font(.caption)
-                            .foregroundStyle(.white.opacity(0.5))
-                    }
+                        )
+                        .shadow(
+                            color: AppTheme.primaryRed.opacity(0.45),
+                            radius: 10,
+                            y: 4
+                        )
                 }
             }
-            
-            // Dark navigation appearance
             .toolbarBackground(.hidden, for: .navigationBar)
             
             .task {
                 
-                // Fetch profiles when screen appears
+                // Fetch profiles
                 await viewModel.fetchProfiles()
             }
         }
-        .preferredColorScheme(.dark)
+    }
+}
+
+// MARK: - Main Content
+
+private extension MatchListView {
+    
+    @ViewBuilder
+    var contentView: some View {
+        
+        Group {
+            
+            // Loading State
+            if viewModel.isLoading {
+                
+                loadingView
+            }
+            
+            // Error State
+            else if let errorMessage = viewModel.errorMessage {
+                
+                errorView(message: errorMessage)
+            }
+            
+            // Empty State
+            else if viewModel.profiles.isEmpty {
+                
+                emptyStateView
+            }
+            
+            // Success State
+            else {
+                
+                profileListView
+            }
+        }
     }
 }
 
@@ -107,49 +123,92 @@ struct MatchListView: View {
 
 private extension MatchListView {
     
-    // MARK: Premium Background
+    // MARK: Premium Romantic Background
     
-    var backgroundGradient: some View {
+    var backgroundView: some View {
         
         ZStack {
             
-            // Base matte black background
-            Color(
-                red: 0.04,
-                green: 0.04,
-                blue: 0.05
-            )
-            .ignoresSafeArea()
+            // MARK: Base Premium Gradient
             
-            // Soft radial glow
-            RadialGradient(
+            LinearGradient(
                 colors: [
                     Color(
-                        red: 0.30,
-                        green: 0.24,
-                        blue: 0.12
-                    ).opacity(0.22),
+                        red: 0.22,
+                        green: 0.03,
+                        blue: 0.08
+                    ),
                     
-                    .clear
+                    Color(
+                        red: 0.42,
+                        green: 0.05,
+                        blue: 0.12
+                    ),
+                    
+                    Color(
+                        red: 0.62,
+                        green: 0.10,
+                        blue: 0.18
+                    )
                 ],
-                center: .topTrailing,
-                startRadius: 20,
-                endRadius: 600
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
             )
             .ignoresSafeArea()
             
-            // Secondary ambient glow
-            RadialGradient(
-                colors: [
-                    Color.white.opacity(0.03),
-                    .clear
-                ],
-                center: .bottomLeading,
-                startRadius: 20,
-                endRadius: 500
-            )
-            .ignoresSafeArea()
+            // MARK: Main Red Ambient Glow
+            
+            Circle()
+                .fill(
+                    AppTheme.secondaryRed
+                        .opacity(0.22)
+                )
+                .frame(width: 340)
+                .blur(radius: 110)
+                .offset(x: 180, y: -220)
+            
+            // MARK: Secondary Red Layer
+            
+            Circle()
+                .fill(
+                    AppTheme.primaryRed
+                        .opacity(0.14)
+                )
+                .frame(width: 320)
+                .blur(radius: 130)
+                .offset(x: -120, y: 260)
+            
+            // MARK: Premium Gold Glow
+            
+            Circle()
+                .fill(
+                    AppTheme.premiumGold
+                        .opacity(0.10)
+                )
+                .frame(width: 240)
+                .blur(radius: 100)
+                .offset(x: -150, y: 420)
         }
+    }
+    
+    // MARK: Offline Banner
+    
+    var offlineBanner: some View {
+        
+        HStack(spacing: 10) {
+            
+            Image(systemName: "wifi.slash")
+            
+            Text("Offline Mode")
+                .fontWeight(.semibold)
+        }
+        .font(.subheadline)
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 14)
+        .background(
+            AppTheme.primaryGradient
+        )
     }
     
     // MARK: Profile List
@@ -158,18 +217,15 @@ private extension MatchListView {
         
         ScrollView(showsIndicators: false) {
             
-            VStack(spacing: 5) {
+            VStack(spacing: 20) {
                 
-                // Header Section
                 headerSection
                 
-                // Match Cards
                 ForEach(viewModel.profiles) { profile in
                     
                     MatchCardView(
                         profile: profile,
                         
-                        // Accept Action
                         onAccept: {
                             viewModel.updateDecision(
                                 for: profile,
@@ -177,7 +233,6 @@ private extension MatchListView {
                             )
                         },
                         
-                        // Decline Action
                         onDecline: {
                             viewModel.updateDecision(
                                 for: profile,
@@ -187,7 +242,7 @@ private extension MatchListView {
                     )
                 }
             }
-            .padding(.top, 4)
+            .padding(.top, 8)
             .padding(.bottom, 20)
         }
         .refreshable {
@@ -197,19 +252,23 @@ private extension MatchListView {
         }
     }
     
-    // MARK: Header Section
+    // MARK: Header
     
     var headerSection: some View {
         
         VStack(alignment: .leading, spacing: 10) {
             
-            Text("Discover Meaningful Matches")
-                .font(.title.bold())
+            Text("Discover Your Matches")
+                .font(.system(size: 30, weight: .bold))
                 .foregroundStyle(.white)
             
-            Text("AI-powered compatibility insights crafted for premium matchmaking experiences.")
-                .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.65))
+            Text(
+                "AI-powered compatibility insights crafted for premium matchmaking experiences."
+            )
+            .font(.subheadline)
+            .foregroundStyle(
+                Color.white.opacity(0.82)
+            )
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 24)
@@ -223,24 +282,19 @@ private extension MatchListView {
         VStack(spacing: 18) {
             
             ProgressView()
-                .tint(
-                    Color(
-                        red: 0.90,
-                        green: 0.78,
-                        blue: 0.48
-                    )
-                )
+                .tint(.white)
                 .scaleEffect(1.4)
             
             Text("Finding Your Best Matches...")
                 .font(.headline)
-                .foregroundStyle(.white.opacity(0.82))
+                .foregroundStyle(.white)
         }
         .padding(32)
         .background(
             RoundedRectangle(cornerRadius: 30)
-                .fill(Color.white.opacity(0.05))
+                .fill(Color.white.opacity(0.10))
         )
+        .padding()
     }
     
     // MARK: Empty State
@@ -251,19 +305,19 @@ private extension MatchListView {
             
             Image(systemName: "person.slash")
                 .font(.system(size: 54))
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(.white)
             
             Text("No Matches Found")
                 .font(.title3.bold())
                 .foregroundStyle(.white)
             
             Text("Please try again later.")
-                .foregroundStyle(.white.opacity(0.6))
+                .foregroundStyle(.white.opacity(0.75))
         }
         .padding(32)
         .background(
             RoundedRectangle(cornerRadius: 30)
-                .fill(Color.white.opacity(0.05))
+                .fill(Color.white.opacity(0.10))
         )
         .padding()
     }
@@ -276,7 +330,7 @@ private extension MatchListView {
             
             Image(systemName: "wifi.exclamationmark")
                 .font(.system(size: 52))
-                .foregroundStyle(.red.opacity(0.9))
+                .foregroundStyle(.white)
             
             Text("Something Went Wrong")
                 .font(.title3.bold())
@@ -284,7 +338,7 @@ private extension MatchListView {
             
             Text(message)
                 .multilineTextAlignment(.center)
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(.white.opacity(0.75))
             
             Button {
                 
@@ -296,26 +350,18 @@ private extension MatchListView {
                 
                 Text("Retry")
                     .fontWeight(.semibold)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(.white)
                     .padding(.horizontal, 28)
                     .padding(.vertical, 14)
-                    .background(
-                        Capsule()
-                            .fill(
-                                Color(
-                                    red: 0.88,
-                                    green: 0.76,
-                                    blue: 0.48
-                                )
-                            )
-                    )
+                    .background(AppTheme.primaryGradient)
+                    .clipShape(Capsule())
             }
             .padding(.top, 6)
         }
         .padding(32)
         .background(
             RoundedRectangle(cornerRadius: 30)
-                .fill(Color.white.opacity(0.05))
+                .fill(Color.white.opacity(0.10))
         )
         .padding()
     }
